@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Segoe UI, sans-serif;
+  margin: 0;
+  background: linear-gradient(120deg,#fdfbfb,#ebedee);
+  transition: 0.3s;
+}
+
+.dark { background: #121212; color: white; }
+
+header {
+  background: linear-gradient(135deg,#ff512f,#dd2476);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.dark-toggle { border-radius: 20px; }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.controls input, select {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.food-card {
+  background: white;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.dark .food-card, .dark .cart, .dark .form, .dark .admin {
+  background: #1e1e1e;
+}
+
+.food-card:hover { transform: scale(1.03); }
+
+.food-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.rating {
+  color: gold;
+  margin: 5px;
+}
+
+button {
+  background: linear-gradient(135deg,#ff9800,#ff5722);
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.cart, .form, .admin {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 14px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.popup-content {
+  background: white;
+  width: 300px;
+  margin: 15% auto;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.animate { animation: zoom 0.4s ease; }
+
+@keyframes zoom {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+footer {
+  text-align: center;
+  background: #222;
+  color: white;
+  padding: 10px;
+}
+
+@media(max-width:600px){
+  .menu { grid-template-columns: 1fr 1fr; }
+}

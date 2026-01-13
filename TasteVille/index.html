@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TasteVille Food App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>🍔 TasteVille</h1>
+  <p>Fresh food, fast delivery</p>
+  <button class="dark-toggle" onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<!-- Search & Filter -->
+<div class="controls">
+  <input type="text" id="searchBox" placeholder="🔍 Search food..." onkeyup="filterFood()">
+  <select id="categoryFilter" onchange="filterFood()">
+    <option value="all">All</option>
+    <option value="veg">Veg</option>
+    <option value="nonveg">Non-Veg</option>
+    <option value="dessert">Dessert</option>
+  </select>
+</div>
+
+<!-- Food List -->
+<section class="menu" id="foodList"></section>
+
+<!-- Cart -->
+<section class="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cartItems"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout</button>
+</section>
+
+<!-- Admin Panel -->
+<section class="admin">
+  <h2>👨‍💼 Admin Panel</h2>
+  <input id="adminName" placeholder="Food Name">
+  <input id="adminPrice" type="number" placeholder="Price">
+  <select id="adminCategory">
+    <option value="veg">Veg</option>
+    <option value="nonveg">Non-Veg</option>
+    <option value="dessert">Dessert</option>
+  </select>
+  <input id="adminImage" placeholder="Image URL">
+  <button onclick="addFood()">Add Food</button>
+  <p id="adminMsg"></p>
+</section>
+
+<!-- Order Form -->
+<section class="form">
+  <h2>📦 Delivery Details</h2>
+  <input id="name" placeholder="Full Name">
+  <input id="phone" placeholder="Phone">
+  <textarea id="address" placeholder="Delivery Address"></textarea>
+  <button onclick="submitOrder()">Place Order</button>
+</section>
+
+<!-- Payment Popup -->
+<div class="popup" id="paymentPopup">
+  <div class="popup-content animate">
+    <h3>✅ Payment Successful!</h3>
+    <p>Your order is processing...</p>
+    <button onclick="closePayment()">Continue</button>
+  </div>
+</div>
+
+<!-- Receipt Popup -->
+<div class="popup" id="receiptPopup">
+  <div class="popup-content animate">
+    <h3>🧾 Order Receipt</h3>
+    <div id="receiptContent"></div>
+    <button onclick="downloadReceipt()">⬇️ Download</button>
+    <button onclick="closeReceipt()">Close</button>
+  </div>
+</div>
+
+<footer>
+  <p>Made with ❤️ for Learning</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
